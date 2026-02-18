@@ -1,0 +1,44 @@
+# Global properties
+separator=true
+separator_block_width=15
+
+[time]
+command=date '+%Y-%m-%d %H:%M'
+interval=60
+color=#f8f8f2
+
+[cpu]
+command=grep 'cpu ' /proc/stat | awk '{u=$2+$4; t=$2+$4+$5} END {print int(u/t*100) "%"}'
+interval=5
+label=CPU:
+color=#50fa7b
+
+[mem]
+command=free -h | awk '/Mem:/ {print $3 "/" $2}'
+interval=10
+label=RAM:
+color=#8be9fd
+
+[disk]
+command=df -h | awk '/Mem:/ {print $3 "/" $2}'
+interval=30
+label=SSD:
+color=#bd93f9
+
+[net]
+command=cat /sys/class/net/*/operstate 2>/dev/null | grep up > /dev/null && echo "Online" || echo "Offline"
+interval=5
+label=Net:
+color=#ff79c6
+
+[volume]
+command=amixer get Master | awk -F'[][]' 'END{ print $2}'
+interval=3
+label=VOL:
+color=#f1fa8c
+
+[battery]
+command=cat /sys/class/power_supply/BAT*/capacity 2>/dev/null
+interval=30
+label=BAT:
+color=#f1fa8c
